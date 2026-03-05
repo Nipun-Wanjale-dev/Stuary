@@ -4,9 +4,20 @@ import tempfile
 import rag_engine
 
 # Must be the first Streamlit command
-st.set_page_config(page_title="Offline Study Assistant", page_icon="📝", layout="wide")
+st.set_page_config(page_title="STUARY", page_icon="📝", layout="wide")
+# Add a blue‑to‑white gradient background
+st.markdown(
+    """
+    <style>
+    .stApp {
+        background: linear-gradient(to bottom, #0000ff, #ffffff);
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 
-st.title("📚 Offline Study Assistant")
+st.title("📚 STUARY")
 st.markdown("Upload your handwritten PDF notes, and I will strictly use them to answer your questions offline.")
 
 # Sidebar for Setup / Document Upload
@@ -91,3 +102,4 @@ if prompt := st.chat_input("Ask a question based on your uploaded notes..."):
                 st.text(result["context_used"])
             else:
                 st.text("No context retrieved.")
+
