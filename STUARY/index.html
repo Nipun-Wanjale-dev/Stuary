@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline Study Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar for ingesting notes -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <i data-lucide="book-open" class="icon-primary"></i>
+                <h2>Study Assistant</h2>
+            </div>
+            <p class="sidebar-desc">Add extracted text from your handwritten notes here.</p>
+            
+            <form id="note-form" class="note-form">
+                <div class="input-group">
+                    <label>Page Number</label>
+                    <input type="text" id="note-page" placeholder="e.g. Page 3" required>
+                </div>
+                
+                <div class="row">
+                    <div class="input-group">
+                        <label>Section (Optional)</label>
+                        <input type="text" id="note-section" placeholder="e.g. Thermodynamics">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Extracted Text</label>
+                    <textarea id="note-text" placeholder="Paste the text from your notes here..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    <i data-lucide="plus"></i> Add to Knowledge Base
+                </button>
+            </form>
+
+            <div class="knowledge-base-status">
+                <h3>Knowledge Base</h3>
+                <p id="kb-count">0 notes added</p>
+                <ul id="kb-list" class="kb-list">
+                    <!-- List of added notes will appear here -->
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-container">
+            <header class="chat-header glass-panel">
+                <div class="status-indicator">
+                    <span class="dot active"></span>
+                    <span>System Ready - Offline Mode</span>
+                </div>
+            </header>
+
+            <div id="chat-history" class="chat-history">
+                <div class="message system-msg">
+                    <div class="avatar"><i data-lucide="bot"></i></div>
+                    <div class="msg-content">
+                        <p>Welcome! I am your offline study assistant. Add your notes on the left, then ask me questions based <strong>strictly</strong> on those notes.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-area glass-panel">
+                <form id="chat-form" class="chat-form">
+                    <textarea id="chat-input" placeholder="Ask a question about your notes..." rows="1" required></textarea>
+                    <button type="submit" class="btn-send">
+                        <i data-lucide="send"></i>
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Background decorative elements -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    
+    <script src="app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
